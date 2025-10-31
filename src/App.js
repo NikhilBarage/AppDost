@@ -1,39 +1,24 @@
-import React from "react";
-import "./App.css";
-
-
-import First from './First';
-import About from './About';
-import Expertises from './Expertises';
-import Services from './Services';
-import Development from "./Development";
-import FeaturedProjects from './FeaturedProjects';
-import Innovation from './Innovation';
-import Footer from './Footer';
-import Header from "./Header";
+// src/App.js
+import React, { useState } from "react";
+import NavBar1 from "./Componenets/NavBar1";
+import NavBar2 from "./Componenets/NavBar2";
+import News from "./Componenets/News";
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const handleSearch = (term) => {
+    setSearchTerm(term);
+  };
+
   return (
-    <main>
-
-      <Header />
-      <First />
-
-      <About />
-
-      <Expertises />
-
-      <Services />
-
-      <Development />
-
-      <FeaturedProjects />
-
-      <Innovation />
-
-      <Footer />
-
-    </main>
+    <div className="App">
+      <NavBar1 onSearch={handleSearch} />
+      <NavBar2 />
+      <div className="container mt-3">
+        <News key={searchTerm} searchTerm={searchTerm} />
+      </div>
+    </div>
   );
 }
 
